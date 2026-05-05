@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>3D Reaction Timer | Developer Portfolio</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (via CDN for local development) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#0F172A',
+                        surface: '#1E293B',
+                        primaryText: '#F1F5F9',
+                        secondaryText: '#94A3B8',
+                        stateReady: '#10B981',
+                        stateWaiting: '#F59E0B',
+                        stateResult: '#3B82F6',
+                        stateError: '#EF4444',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        heading: ['Poppins', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Link to custom styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen flex flex-col font-sans p-4 md:p-8">
+
+    <!-- Header -->
+    <header class="max-w-4xl mx-auto w-full mb-6 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4">
+        <div>
+            <h1 class="text-3xl md:text-4xl font-heading font-bold text-primaryText tracking-tight">Reaction Timer</h1>
+            <p class="text-secondaryText text-sm md:text-base mt-1">Portfolio Project — High Precision 3D Interactive</p>
+        </div>
+        <button id="reset-stats-btn" class="px-4 py-2 bg-surface hover:bg-slate-700 text-sm font-medium rounded-lg transition-colors border border-slate-700 active:scale-95">
+            Reset Statistics
+        </button>
+    </header>
+
+    <!-- Main Game Area -->
+    <main class="max-w-4xl mx-auto w-full flex-grow flex flex-col gap-6">
+        
+        <!-- Interactive Game Viewport -->
+        <div id="game-container" class="w-full h-80 md:h-96 lg:h-[28rem] bg-surface rounded-2xl cursor-pointer relative overflow-hidden transition-colors duration-300">
+            <!-- Three.js Canvas -->
+            <canvas id="three-canvas"></canvas>
+            
+            <!-- Text Overlay -->
+            <div id="ui-layer">
+                <h2 id="main-text" class="text-4xl md:text-6xl font-heading font-bold text-center px-4 leading-tight">
+                    Click to Start
+                </h2>
+                <p id="sub-text" class="text-lg md:text-xl text-slate-300 mt-4 opacity-80 text-center font-medium">
+                    When the shape turns green, click as fast as you can.
+                </p>
+            </div>
+        </div>
+
+        <!-- Statistics Panel -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="stat-card rounded-xl p-6 flex flex-col items-center justify-center">
+                <span class="text-secondaryText text-sm font-semibold uppercase tracking-wider mb-1">Average Time</span>
+                <span id="stat-avg" class="text-3xl font-heading font-bold text-stateResult">-- ms</span>
+            </div>
+            
+            <div class="stat-card rounded-xl p-6 flex flex-col items-center justify-center">
+                <span class="text-secondaryText text-sm font-semibold uppercase tracking-wider mb-1">Best Time</span>
+                <span id="stat-best" class="text-3xl font-heading font-bold text-stateReady">-- ms</span>
+            </div>
+            
+            <div class="stat-card rounded-xl p-6 flex flex-col items-center justify-center">
+                <span class="text-secondaryText text-sm font-semibold uppercase tracking-wider mb-1">Attempts</span>
+                <span id="stat-count" class="text-3xl font-heading font-bold text-primaryText">0</span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-4 text-center">
+            <p class="text-secondaryText text-sm">
+                Engineered with <span class="text-primaryText font-medium">Three.js</span> &amp; <span class="text-primaryText font-medium">performance.now()</span> for microsecond accuracy.
+            </p>
+        </div>
+    </main>
+
+    <!-- Link to custom script -->
+    <script src="script.js"></script>
+</body>
+</html>
